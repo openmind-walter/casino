@@ -13,8 +13,8 @@ RUN npm ci
 # Copy the rest of the application code to the working directory
 COPY . .
 
-# Build the application
-RUN npm run build
+RUN chmod +x ./node_modules/.bin/nest
+RUN npx nest build
 
 # Stage 2: Create a production image
 FROM node:20-alpine
