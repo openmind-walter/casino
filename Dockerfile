@@ -33,4 +33,4 @@ RUN chmod -R 777 ./logs
 EXPOSE 3000
 
 # Command to run the application
-CMD [ "node", "dist/src/main.js" ]
+CMD [ "node", "dist/main.js" ]
