@@ -1,17 +1,31 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AgentController } from './controller/agent.controller';
-import { PlayerController } from './controller/player.controller';
-import { AuthController } from './controller/auth.controller';
-import { AgentService } from './service/agent.service';
-import { AuthService } from './service/auth.service';
-import { PlayerService } from './service/player.service';
 import { HttpModule } from '@nestjs/axios';
+import { ConfigModule } from '@nestjs/config';
+import {VerifySessionService } from './shared/service/verify-session.service';
+import { BalanceService } from './shared/service/balance.service';
+import { AuthService } from './shared/service/auth.service';
+import { GamesService } from './service/game/game.service';
+import { PlayGameService } from './service/game/play-game.service';
+import {TransactionHistoryService } from './service/game/transaction-history.service';
+import { AuthController } from './controller/auth/auth.controller';
+import { GamesController } from './controller/game/game.controller';
+import { PlayGameController } from './controller/game/play-game.controller';
+import { GameLaunchController } from './controller/game/game-lauch.controller';
+import { GameLaunchService } from './service/game/game-lunch.service';
+import { GameTransactionController } from './controller/game/transaction-history.controller';
+import { WalletController } from './controller/wallet/wallet.controller';
+import { WalletService } from './service/wallet/wallet.service';
+import { TransactionRollbackService } from './service/wallet/rollback.service';
 
 @Module({
-  imports: [HttpModule],
-  controllers: [AppController,AgentController, PlayerController, AuthController],
-  providers: [AppService,AgentService, PlayerService, AuthService],
+  imports: [ConfigModule.forRoot({
+      isGlobal: true, // makes config available everywhere without re-import
+    }),
+    HttpModule],
+  controllers: [AppController,AuthController,GamesController,PlayGameController,GameLaunchController,GameTransactionController,WalletController],
+  providers: [AppService,GameLaunchService, VerifySessionService,BalanceService,AuthService,GamesService,PlayGameService,TransactionHistoryService,WalletService, TransactionRollbackService],
 })
 export class AppModule {}
+
