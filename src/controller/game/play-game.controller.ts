@@ -11,7 +11,6 @@ import { PlayGameService } from 'src/service/game/play-game.service';
 @Controller('games')
 export class PlayGameController {
   constructor(private readonly playGameService: PlayGameService) {}
-
   @Get('/:playerId/lunch')
   verifySession(
     @Param('playerId') playerId: string,
