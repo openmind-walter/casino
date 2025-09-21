@@ -68,7 +68,6 @@ export class TransactionRollbackService {
       });
       console.log("rollback payload"+JSON.stringify(body))
       console.log("rollback response"+JSON.stringify(transactionResponse.data))
-     
     if (transactionResponse.data?.status == 'error') {
       
         throw new HttpException(
@@ -79,13 +78,17 @@ export class TransactionRollbackService {
           HttpStatus.BAD_REQUEST,
         );
     }
-     else if(transactionResponse.data?.result?.length) {
-        const response: TransactionResponse={
-            balance:transactionResponse.data.result[0].CURRENT_BALANCE,
-            referenceId: transactionResponse.data.result[0].OUT_TXN_ID
-        }
+    else if (transactionResponse.data?.result?.length) {
+        const result = transactionResponse.data.result[0];
+
+        const response: TransactionResponse = {
+          balance: result.CURRENT_BALANCE,
+          ...(result.OUT_TXN_ID !== 0 && { referenceId: result.OUT_TXN_ID })
+        };
+
         return response;
       }
+
     
     }catch (err: any) {
     if (err instanceof HttpException) {

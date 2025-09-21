@@ -34,6 +34,6 @@ export class PaginatedGameTransactionResponse {
 
 export class TransactionResponse{
   balance: Number;
-  referenceId: string;
+  referenceId?: string;
 
 }
