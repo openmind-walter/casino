@@ -27,7 +27,11 @@ const transaction_history_controller_1 = require("./controller/game/transaction-
 const wallet_controller_1 = require("./controller/wallet/wallet.controller");
 const wallet_service_1 = require("./service/wallet/wallet.service");
 const rollback_service_1 = require("./service/wallet/rollback.service");
+const forward_middleware_1 = require("./middlewares/forward.middleware");
 let AppModule = class AppModule {
+    configure(consumer) {
+        consumer.apply(forward_middleware_1.AuthMiddleware).exclude({ path: 'v1', method: common_1.RequestMethod.ALL }, { path: 'qt-auth/token', method: common_1.RequestMethod.GET }).forRoutes({ path: '*', method: common_1.RequestMethod.ALL });
+    }
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([

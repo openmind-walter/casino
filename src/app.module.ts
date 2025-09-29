@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { HttpModule } from '@nestjs/axios';
@@ -18,6 +18,7 @@ import { GameTransactionController } from './controller/game/transaction-history
 import { WalletController } from './controller/wallet/wallet.controller';
 import { WalletService } from './service/wallet/wallet.service';
 import { TransactionRollbackService } from './service/wallet/rollback.service';
+import { AuthMiddleware } from './middlewares/forward.middleware';
 
 @Module({
   imports: [ConfigModule.forRoot({
@@ -27,5 +28,13 @@ import { TransactionRollbackService } from './service/wallet/rollback.service';
   controllers: [AppController,AuthController,GamesController,PlayGameController,GameLaunchController,GameTransactionController,WalletController],
   providers: [AppService,GameLaunchService, VerifySessionService,BalanceService,AuthService,GamesService,PlayGameService,TransactionHistoryService,WalletService, TransactionRollbackService],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+	configure(consumer: MiddlewareConsumer) {
+		consumer.apply(AuthMiddleware).exclude(
+      { path: 'v1', method: RequestMethod.ALL },
+      { path: 'qt-auth/token', method: RequestMethod.GET }
+    ).forRoutes({ path: '*', method: RequestMethod.ALL });
+	}
+}
+
 
