@@ -19,13 +19,14 @@ import { WalletController } from './controller/wallet/wallet.controller';
 import { WalletService } from './service/wallet/wallet.service';
 import { TransactionRollbackService } from './service/wallet/rollback.service';
 import { AuthMiddleware } from './middlewares/forward.middleware';
+import { BalanceController } from './controller/game/balance.controller';
 
 @Module({
   imports: [ConfigModule.forRoot({
       isGlobal: true, // makes config available everywhere without re-import
     }),
     HttpModule],
-  controllers: [AppController,AuthController,GamesController,PlayGameController,GameLaunchController,GameTransactionController,WalletController],
+  controllers: [AppController,AuthController,GamesController,PlayGameController,GameLaunchController,GameTransactionController,WalletController,BalanceController],
   providers: [AppService,GameLaunchService, VerifySessionService,BalanceService,AuthService,GamesService,PlayGameService,TransactionHistoryService,WalletService, TransactionRollbackService],
 })
 export class AppModule implements NestModule {
