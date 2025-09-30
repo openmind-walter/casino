@@ -7,8 +7,6 @@ async function bootstrap() {
  app.enableCors({
     //origin: ['http://localhost:4200','http://localhost:4202','https://dev-casino.freedemokit.com','dev-casino-cp.sadmincontrol.com'], // allowed origins
     origin:'*',
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-    credentials: true,
   });
   app.useGlobalPipes(
     new ValidationPipe({
