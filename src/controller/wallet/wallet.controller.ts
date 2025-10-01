@@ -42,6 +42,7 @@ export class WalletController {
     @Headers('wallet-session') walletSession: string,
     @Headers('pass-key') passKey: string,
   ) {
+     console.log("deposit request for user recieved from client")
     if (!walletSession || !passKey) { 
       return {
         code: 'VALIDATION_ERROR',
@@ -62,6 +63,7 @@ export class WalletController {
     @Headers('wallet-session') walletSession: string,
     @Headers('pass-key') passKey: string,
   ) {
+     console.log("withdraw request for user recieved from client")
     if (!walletSession || !passKey) { 
       return {
         code: 'VALIDATION_ERROR',
@@ -81,6 +83,7 @@ export class WalletController {
     @Headers('wallet-session') walletSession: string,
     @Headers('pass-key') passKey: string,
   ) {
+     console.log("rollback request for user recieved from client")
     if (!passKey) {
       return {
         code: 'VALIDATION_ERROR',
