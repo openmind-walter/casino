@@ -10,7 +10,7 @@ import { PlayGameService } from 'src/service/game/play-game.service';
 
 @Controller('/v1/')
 export class PlayGameController {
-  
+
   constructor(private readonly playGameService: PlayGameService) {}
 
   @Get('getbalance/:playerId')
@@ -20,6 +20,7 @@ export class PlayGameController {
     @Headers('wallet-session') walletSession: string,
     @Headers('pass-key') passKey: string,
   ) {
+     console.log("balance request for user recieved from client")
     return this.playGameService.playGame(
       playerId,
       gameId,
@@ -34,6 +35,7 @@ export class PlayGameController {
     @Headers('wallet-session') walletSession: string,
     @Headers('pass-key') passKey: string,
   ) {
+    console.log("session verification request recieved from client")
     return this.playGameService.playGame(
       playerId,
       gameId,
