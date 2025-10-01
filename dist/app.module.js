@@ -29,9 +29,11 @@ const wallet_service_1 = require("./service/wallet/wallet.service");
 const rollback_service_1 = require("./service/wallet/rollback.service");
 const forward_middleware_1 = require("./middlewares/forward.middleware");
 const balance_controller_1 = require("./controller/game/balance.controller");
+const promotion_controller_1 = require("./controller/promotion/promotion.controller");
+const reward_controller_1 = require("./controller/reward/reward.controller");
 let AppModule = class AppModule {
     configure(consumer) {
-        consumer.apply(forward_middleware_1.AuthMiddleware).exclude({ path: 'v1', method: common_1.RequestMethod.ALL }, { path: 'qt-auth/token', method: common_1.RequestMethod.GET }).forRoutes({ path: '*', method: common_1.RequestMethod.ALL });
+        consumer.apply(forward_middleware_1.AuthMiddleware).exclude({ path: 'v1/(.*)', method: common_1.RequestMethod.ALL }, { path: 'qt-auth/token', method: common_1.RequestMethod.GET }).forRoutes({ path: '*', method: common_1.RequestMethod.ALL });
     }
 };
 exports.AppModule = AppModule;
@@ -41,7 +43,7 @@ exports.AppModule = AppModule = __decorate([
                 isGlobal: true,
             }),
             axios_1.HttpModule],
-        controllers: [app_controller_1.AppController, auth_controller_1.AuthController, game_controller_1.GamesController, play_game_controller_1.PlayGameController, game_lauch_controller_1.GameLaunchController, transaction_history_controller_1.GameTransactionController, wallet_controller_1.WalletController, balance_controller_1.BalanceController],
+        controllers: [app_controller_1.AppController, auth_controller_1.AuthController, promotion_controller_1.PromotionController, game_controller_1.GamesController, reward_controller_1.RewardController, play_game_controller_1.PlayGameController, game_lauch_controller_1.GameLaunchController, transaction_history_controller_1.GameTransactionController, wallet_controller_1.WalletController, balance_controller_1.BalanceController],
         providers: [app_service_1.AppService, game_lunch_service_1.GameLaunchService, verify_session_service_1.VerifySessionService, balance_service_1.BalanceService, auth_service_1.AuthService, game_service_1.GamesService, play_game_service_1.PlayGameService, transaction_history_service_1.TransactionHistoryService, wallet_service_1.WalletService, rollback_service_1.TransactionRollbackService],
     })
 ], AppModule);

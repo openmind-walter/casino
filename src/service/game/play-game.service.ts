@@ -44,12 +44,12 @@ export class PlayGameService {
     };
 
     const sessionData = await this.verifySessionService.verifySession(sessionRequest);
-    if (!sessionData.IS_SESSION_EXIST && sessionData.IS_EXPIRED) {
+    if (!sessionData.IS_SESSION_EXIST) {
       throw new HttpException(
         {
           code: 'INVALID_TOKEN',
           message:
-            'Missing, invalid or expired player (wallet) session token.',
+            'Missing or invalid player (wallet) session token.',
         },
         HttpStatus.BAD_REQUEST,
       );

@@ -20,19 +20,21 @@ import { WalletService } from './service/wallet/wallet.service';
 import { TransactionRollbackService } from './service/wallet/rollback.service';
 import { AuthMiddleware } from './middlewares/forward.middleware';
 import { BalanceController } from './controller/game/balance.controller';
+import { PromotionController } from './controller/promotion/promotion.controller';
+import { RewardController } from './controller/reward/reward.controller';
 
 @Module({
   imports: [ConfigModule.forRoot({
       isGlobal: true, // makes config available everywhere without re-import
     }),
     HttpModule],
-  controllers: [AppController,AuthController,GamesController,PlayGameController,GameLaunchController,GameTransactionController,WalletController,BalanceController],
+  controllers: [AppController,AuthController,PromotionController,GamesController,RewardController,PlayGameController,GameLaunchController,GameTransactionController,WalletController,BalanceController],
   providers: [AppService,GameLaunchService, VerifySessionService,BalanceService,AuthService,GamesService,PlayGameService,TransactionHistoryService,WalletService, TransactionRollbackService],
 })
 export class AppModule implements NestModule {
 	configure(consumer: MiddlewareConsumer) {
 		consumer.apply(AuthMiddleware).exclude(
-      { path: 'v1', method: RequestMethod.ALL },
+      { path: 'v1/(.*)', method: RequestMethod.ALL },
       { path: 'qt-auth/token', method: RequestMethod.GET }
     ).forRoutes({ path: '*', method: RequestMethod.ALL });
 	}
