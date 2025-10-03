@@ -12,4 +12,13 @@ export class GamesController {
 
     return this.gamesService.fetchGames( query);
   }
+
+  @Get('next')
+  async getNextPage(@Query('href') href: string) {
+    console.log("this is the next url")
+    if (!href) {
+      return { error: 'href query param is required, e.g. /v2/games?...' };
+    }
+    return this.gamesService.fetchNextPage(href);
+  }
 }
