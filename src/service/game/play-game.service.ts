@@ -29,7 +29,10 @@ export class PlayGameService {
     walletSession?: string
    
   ) {
-    if (passKey !== this.validPassKey) {
+    console.log("this is verify session"+walletSession)
+     console.log("this is passkey"+passKey)
+    if (passKey != this.validPassKey) {
+
       throw new HttpException(
         {
           code: 'LOGIN_FAILED',

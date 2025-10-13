@@ -96,7 +96,7 @@ export class WalletService {
       if (res.data?.result?.length) {
         const response: TransactionResponse={
           balance:res.data.result[0].CURRENT_BALANCE,
-          referenceId: res.data.result[0].OUT_TXN_ID
+          referenceId: "TXN-"+res.data.result[0].OUT_TXN_ID
         }
          return response;
       }

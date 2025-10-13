@@ -39,9 +39,10 @@ export class PlayGameController {
     console.log("session verification request recieved from client")
     return this.playGameService.playGame(
       playerId,
+      passKey,
       gameId,
       walletSession,
-      passKey,
+      
     );
   }
 }
