@@ -13,22 +13,23 @@ export class PlayGameController {
 
   constructor(private readonly playGameService: PlayGameService) {}
 
-  @Get('getbalance/:playerId')
+  @Get('getbalance/accounts/:playerId/balance')
   getBalance(
     @Param('playerId') playerId: string,
-    @Query('gameId') gameId: string,
-    @Headers('wallet-session') walletSession: string,
-    @Headers('pass-key') passKey: string,
+     @Headers('pass-key') passKey: string,
+    @Query('gameId') gameId?: string,
+    @Headers('wallet-session') walletSession?: string,
+   
   ) {
      console.log("balance request for user recieved from client")
     return this.playGameService.playGame(
       playerId,
-      gameId,
-      walletSession,
       passKey,
+      gameId,
+      walletSession
     );
   }
-  @Get('verifysession/:playerId')
+  @Get('verifysession/accounts/:playerId/session')
   verifySession(
     @Param('playerId') playerId: string,
     @Query('gameId') gameId: string,

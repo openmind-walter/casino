@@ -24,9 +24,10 @@ export class PlayGameService {
 
   async playGame(
     playerId: string,
-    gameId: string,
-    walletSession: string,
     passKey: string,
+    gameId?: string,
+    walletSession?: string
+   
   ) {
     if (passKey !== this.validPassKey) {
       throw new HttpException(
@@ -38,22 +39,25 @@ export class PlayGameService {
       );
     }
 
-    const sessionRequest: SessionDataRequest = {
+  
+    if(walletSession!=null){
+      const sessionRequest: SessionDataRequest = {
       USER_ID: playerId,
       SESSION_ID: walletSession,
-    };
-
-    const sessionData = await this.verifySessionService.verifySession(sessionRequest);
-    if (!sessionData.IS_SESSION_EXIST) {
-      throw new HttpException(
-        {
-          code: 'INVALID_TOKEN',
-          message:
-            'Missing or invalid player (wallet) session token.',
-        },
-        HttpStatus.BAD_REQUEST,
-      );
+      };
+      const sessionData = await this.verifySessionService.verifySession(sessionRequest);
+        if (!sessionData.IS_SESSION_EXIST) {
+          throw new HttpException(
+            {
+              code: 'INVALID_TOKEN',
+              message:
+                'Missing or invalid player (wallet) session token.',
+            },
+            HttpStatus.BAD_REQUEST,
+          );
+        }
     }
+  
     
     const balanceResponse= await this.balanceService.getPlayerBalance(playerId)
     console.log(

@@ -32,7 +32,7 @@ export class BalanceService {
       }
 
       return {
-        balance: result.BALANCE,
+        balance: Number(result.BALANCE),
         currency: result.CURRENCY_CODE,
       };
     } catch (error: unknown) {

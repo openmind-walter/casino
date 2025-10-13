@@ -36,7 +36,7 @@ export class WalletController {
     );
   }
 
-  @Post("deposit")
+  @Post("deposit/transactions")
   async deposit(
     @Body() transaction: TransactionRequestDto,
     @Headers('wallet-session') walletSession: string,
@@ -57,7 +57,7 @@ export class WalletController {
     );
   }
 
-  @Post("withdraw")
+  @Post("withdraw/transactions")
   async withdraw(
     @Body() transaction: TransactionRequestDto,
     @Headers('wallet-session') walletSession: string,
@@ -77,7 +77,7 @@ export class WalletController {
       transaction,
     );
   }
-  @Post('rollback')
+  @Post('rollback/transactions/rollback')
   async rollbackTransaction(
     @Body() transaction: RollbackRequestDto,
     @Headers('wallet-session') walletSession: string,
